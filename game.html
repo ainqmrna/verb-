@@ -1,0 +1,32 @@
+innerHTML = B: ${q.options.B} <div class="tilt-guide">➡️ Tilt Right</div>;
+        document.getElementById("feedback").innerText = "";
+        document.getElementById("next-btn").style.display = "none";
+    }
+
+    function checkAnswer(choice) {
+        const q = questions[currentQ];
+        const feedback = document.getElementById("feedback");
+        if (choice === q.correct) {
+            feedback.innerText = "✅ Correct! " + q.sentence;
+            feedback.style.color = "green";
+            document.getElementById("next-btn").style.display = "inline-block";
+        } else {
+            feedback.innerText = "❌ Try again! Tilt your head differently.";
+            feedback.style.color = "red";
+        }
+    }
+
+    function nextQuestion() {
+        currentQ++;
+        if (currentQ < questions.length) {
+            loadQuestion();
+        } else {
+            document.getElementById("game-container").innerHTML = "<h1>🎉 Well Done!</h1><p>You learned all the verbs!</p><button onclick='location.reload()'>Play Again</button>";
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
